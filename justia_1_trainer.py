@@ -14,7 +14,7 @@ from transformers import (
     DataCollatorWithPadding
 )
 
-# 1. CONFIGURACIÓN DE REPRODUCIBILIDAD
+# Configuración de reproducibilidad
 def set_seed(seed=42):
     random.seed(seed)
     np.random.seed(seed)
@@ -24,7 +24,7 @@ def set_seed(seed=42):
 
 set_seed(42)
 
-# 2. SIMULACIÓN DEL CONJUNTO DE DATOS (200 fragmentos jurídicos colombianos)
+# Se simula el conjunto de datos (200 fragmentos jurídicos)
 # Mapeo de etiquetas: 0: Penal, 1: Civil, 2: Laboral, 3: Familia
 categorias = {0: "Penal", 1: "Civil", 2: "Laboral", 3: "Familia"}
 
@@ -71,12 +71,11 @@ for _ in range(50):  # 50 iteraciones * 4 categorías = 200 registros balanceado
         textos.append(random.choice(variaciones))
         labels.append(id_label)
 
-# 3. DIVISIÓN DEL DATASET (80% Entrenamiento, 20% Evaluación)
+# Se divide el dataset para entrenamiento y pruebas
 textos_ent, textos_eval, labels_ent, labels_eval = train_test_split(
     textos, labels, test_size=0.2, random_state=42, stratify=labels
 )
 
-# 4. PREPROCESAMIENTO Y CODIFICACIÓN CON TOKENIZER
 # Inicialización del modelo BERT en español recomendado por la consigna
 nombre_modelo = "dccuchile/bert-base-spanish-wwm-cased"
 tokenizer = BertTokenizer.from_pretrained(nombre_modelo)
@@ -114,7 +113,7 @@ def generar_metricas_evaluacion(eval_pred):
         'f1': f1
     }
 
-# 7. Con el Trainer de hugging face, se hace el ajuste respectivo
+# Con el Trainer de hugging face, se hace el ajuste respectivo
 parametros_ent = TrainingArguments(
     output_dir='./resultados_justia',
     num_train_epochs=3,              # Número de pasadas completas sobre los datos
